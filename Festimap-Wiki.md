@@ -8,9 +8,12 @@ LG U+로부터 10분 간격으로 제공되는 5만 건의 유동인구 위치 �
 
 대규모 이벤트와 군중 관리의 중요성: 특정 시간·장소에 수만 명이 밀집하는 축제나 불꽃놀이 등에서는 예측 불가능한 군중 행동이 사고로 이어질 수 있습니다.
 
+<img width="656" alt="image" src="https://github.com/user-attachments/assets/d1868a5d-4503-434b-aa45-c6834946f3a2" />
+
 안전사고 사례: 이태원 압사 사고, 아카시 불꽃축제 사고 등으로, 군중 밀집과 이동 경로 분석을 통한 예방 대책 필요성 대두
 
 ## 분석 필요성
+<img width="408" alt="image" src="https://github.com/user-attachments/assets/3d67fc8f-d8dc-431a-ad1b-4895e581cecf" />
 
 군중 밀도 임계치(4~5명/m²) 이상 시 이동 자유 제한, 사고 위험 급증 (출처: 관련 연구)
 
@@ -18,31 +21,68 @@ LG U+로부터 10분 간격으로 제공되는 5만 건의 유동인구 위치 �
 
 ## 데이터 선정 및 전처리
 
-데이터 소스: LG U+ 유동인구 데이터 (2023.10.07, 2024.10.05 00:00–24:00 세계 불꽃축제)
+### 활용 데이터 목록
+<img width="536" alt="image" src="https://github.com/user-attachments/assets/2ac5ea68-7b47-458f-8d54-e8868bae2d78" />
 
-이상치 처리
+### 이상치 처리
+
+<img width="288" alt="image" src="https://github.com/user-attachments/assets/f11ecd86-ce46-4f82-b571-99bb4a26a13a" />
 
 서울 영등포구 이외의 좌표, 비정상적 보행 속도 데이터 제거
 
-결측치 처리
+#### 결측치 처리
 
 좌표(X, Y) 누락, 시간 정보(출발/도착) 누락, 유동인구 수 비정상 값 필터링
 
 ## 연도별 유동인구 흐름 비교
 
-2023년 vs 2024년 시간대별 전체 유동인구량 비교: 축제 종료 시점(21시)에 최고점 확인
+<img width="584" alt="image" src="https://github.com/user-attachments/assets/eb099098-d4b6-4759-8665-9078835601ed" />
+
+2023년 vs 2024년 시간대별 전체 유동인구량 비교: 축제 종료 시점(21시)에 최고점 확인, 동일한 양상을 보임
+
+## 데이터 스팟 필터링
+
+### 시간별 유동인구가 혼잡한 장소
+<img width="596" alt="image" src="https://github.com/user-attachments/assets/8288d23f-833d-4683-a6ab-d3ebedd8dd83" />
+
+### 다중 밀집 인파사고 위험 요인 추가
+
+<img width="596" alt="image" src="https://github.com/user-attachments/assets/b85fee22-7853-42f6-88c7-6874b6add8e2" />
+
+유동인구 이외에도 유효 보도폭, 상업 시설, 공사 현장, 경사도의 4가지 안전 요인에 위험도 가중치를 부여하여 밀집 인파 사고에 취약한 위치를 드러낼 수 있도록 함
+<img width="918" alt="image" src="https://github.com/user-attachments/assets/6c3b5023-5daa-470a-82fa-4da4167f22e9" />
+
+### 밀집 인파사고에 취약한 상위 4 스팟
+<img width="646" alt="image" src="https://github.com/user-attachments/assets/0f69c8cb-d04f-4c71-aaff-a869fa37c69d" />
+
+#### 1. 마포대교 난간 위
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/e56277ba-780a-425a-9862-bf2defc59a1c" />
+
+인접한 도로와 좁은 보행로가 난간과 함께 위치해 있어 보행자가 차도로 유입될 가능성이 큰 장소이며, 계단이 함께 배치되어 이동시 혼잡과 낙상등의 위험이 있음
+
+#### 2. 여의나루역 3번 출구 앞 계단
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/ed97c47c-0f95-49f4-a5fe-fed295e245a5" />
+
+유동인구가 가장 많은 장소이며, 계단과 경사도가 있어 보행자들이 이동 시 혼잡이 발생하여 넘어짐 사고의 위험이 높다.
+
+#### 3. 원효대교 교차로 계단
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/d2a72b96-a3f8-440b-ab6c-192c0b8a6aa6" />
+
+계단을 통해 다리 위와 공원이 연결되는 장소이며,높은 밀도와 넘어지는 사람이 있으면 연쇄적 사고가 발생할 가능성이 존재함
+
+#### 4. 한강공원 내 상업구역
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/9bf6034f-c0e1-4116-aff4-3ab55fefbf5d" />
+
+상업 구조물들이 밀집해 있어 많은 이용자가 방문하는 장소이며, 계단이 함께 배치되어 있어 이동 시 혼잡과 낙상 등의 위험이 존재함
 
 ## 경로 분해
+<img width="1061" alt="image" src="https://github.com/user-attachments/assets/812438fc-c467-454e-85bc-f5ea24b3b62c" />
 
-연속된 위치 점 데이터를 경로 단위(segment)로 분할
+OSRM 오픈소스를 활용하여 산개된 이산형 데이터를 경로 분해를 통해, 보간점을 확보함으로써 선형화함
 
-각 세그먼트는 시작 좌표, 종료 좌표, 이동 시간, 속도 등 메타데이터 포함
+<img width="952" alt="image" src="https://github.com/user-attachments/assets/0563a735-3f5c-4b17-8c48-877c8a9e3406" />
 
-그래프 구조화
-
-세그먼트를 노드-엣지 형태로 모델링
-
-동일한 시작·종료 노드를 공유하는 엣지(경로)는 가중치(빈도) 기반 병합
+동일한 시작·종료 노드를 공유하는 엣지(경로)는 가중치(빈도) 기반 병합하여 데이터 단위를 축소함
 
 ## 차원 축소 및 클러스터링
 
@@ -52,19 +92,26 @@ LG U+로부터 10분 간격으로 제공되는 5만 건의 유동인구 위치 �
 
 ## 경로 분석
 
-주요 이동 경로 식별
+### 스팟별 메인 경로의 유동인구 변화율 측정
+<img width="821" alt="image" src="https://github.com/user-attachments/assets/7367cba4-9439-4a21-a139-ce98116ffb05" />
 
-군중 밀집 시간대마다 상위 10개 대표 경로 시각화
+가장 인구 변화율이 큰 시간대를 추출함
 
-주요 진입·이탈 지점 및 혼잡 구간 파악
+### 추출된 시간대의 메인 경로의 이동속도 흐름
+<img width="1067" alt="image" src="https://github.com/user-attachments/assets/e991dd91-ffd8-49d3-a35d-6072aae99a63" />
 
-이동 속도 및 체류 시간 분석
+앞서 가장 인구 변화율이 가장 큰 시간대인 18:30분의 속도 흐름을 측정했을때, 이동속도가 급격히 감소하는 것을 보아 군중이 현성됨을 알 수 있음
 
-세그먼트별 평균 속도, 체류 시간 통계
+### 길목의 방향성 파악
 
-체류 시간이 긴 구역은 안전 요원 추가 배치 필요성 제기
+<img width="1093" alt="image" src="https://github.com/user-attachments/assets/25675a02-e061-476d-80f6-b5b6cc27cadd" />
 
-## 군중 밀집도와 안전 관리 관계
+## 스팟 분석 결과
+<img width="1013" alt="image" src="https://github.com/user-attachments/assets/71b80ad1-62c0-4909-a1eb-757144dec720" />
+
+<img width="1013" alt="image" src="https://github.com/user-attachments/assets/d3aab11e-fef2-4c1d-88ad-aad1e1c8cdf6" />
+
+## 군중 밀집도와 안전 관리
 
 밀집도 임계치
 
