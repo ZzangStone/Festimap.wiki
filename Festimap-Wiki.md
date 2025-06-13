@@ -1,1 +1,1 @@
-Welcome to the Festimap wiki!
+[개요](https://github.com/ZzangStone/Festimap/wiki/%EA%B0%9C%EC%9A%94)
