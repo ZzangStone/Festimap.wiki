@@ -113,32 +113,26 @@ OSRM 오픈소스를 활용하여 산개된 이산형 데이터를 경로 분해
 
 ## 군중 밀집도와 안전 관리
 
-밀집도 임계치
+### 진행 방향: 양방향 압력
+<img width="439" alt="image" src="https://github.com/user-attachments/assets/b066723c-16c8-4386-8f37-e27dc98f78b4" />
 
-4~5명/m² 이상: 이동 자유 제한, 사고 위험 급증
+양방향에서 몰린 인원이 교차
 
-실시간 모니터링 지표
+### 진행 방향: 단방향 흐름
+<img width="392" alt="image" src="https://github.com/user-attachments/assets/85631ef6-dadf-46a1-bbdc-58f215b4e3a0" />
 
-대표 경로별 통행량, 시간대별 밀집도
+한쪽으로 진행하다가 넘어지면서 연쇄적인 쓰러짐
 
-밀집도 알람 임계치 도달 시 자동 알림 시스템 연동
+### 진행 방향: 정지 및 이동
+<img width="392" alt="image" src="https://github.com/user-attachments/assets/de4b705e-326a-421d-93f2-4888b2df2f56" />
 
-안전 관리 방안 제안
+물결처럼 이동하는 형태가 나타나며, 일부 군중이 뒤로 밀려나면서 사고 유발
+### 통행
+<img width="626" alt="image" src="https://github.com/user-attachments/assets/d1dcce05-9a1b-43df-adaf-c2e97dd4b309" />
 
-유동 인구 대비 경로 분산 유도용 안내 표지판 설치
+우측통행으로 유도하여 군중난류가 생기지 않게 원활한 흐름 통제
 
-주요 노드에 CCTV 및 실시간 감시 카메라 추가 배치
+### 대기열
+<img width="462" alt="image" src="https://github.com/user-attachments/assets/7f44ec2d-f916-416b-b099-62e30978b2b1" />
 
-결론 및 활용 방안
-
-성과 요약: 5만 건 데이터 → 3천 건 대표 경로, 처리 시간 7시간 → 6분 단축
-
-실시간 분석 적용 가능성: 쿠버네티스 병렬 파이프라인을 통해 실시간 모니터링 구축
-
-응용 분야:
-
-대규모 행사/축제 안전 관리
-
-스마트 시티 교통 흐름 최적화
-
-재난 시 인명 대피 경로 설계
+장기, 단기 대기열에 따라 대기열 차단선을 구성하여 군중을 통제
